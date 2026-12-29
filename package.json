@@ -1,0 +1,20 @@
+{
+  "name": "jjk-culling-archive",
+  "version": "3.0.0",
+  "description": "Interactive Jujutsu Kaisen archive updated through Season 3 (The Culling Game Part 1) with a 3D scroll flythrough engine and Reddit-style spoiler shields.",
+  "private": true,
+  "scripts": {
+    "start": "npx serve .",
+    "dev": "npx serve -l 4173 ."
+  },
+  "keywords": [
+    "jujutsu-kaisen",
+    "anime",
+    "culling-game",
+    "3d-scroll",
+    "spoiler-shield",
+    "archive",
+    "vanilla-js"
+  ],
+  "license": "MIT"
+}

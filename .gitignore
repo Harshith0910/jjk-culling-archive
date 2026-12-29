@@ -1,0 +1,14 @@
+# Dependencies / local tools
+node_modules/
+.DS_Store
+Thumbs.db
+*.log
+.env
+.env.*
+
+# Editor folders
+.vscode/
+.idea/
+
+# Optional local downloaded artwork dumps
+assets/stills/*.tmp

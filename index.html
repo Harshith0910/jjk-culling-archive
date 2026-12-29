@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JUJUTSU KAISEN // CULLING ARCHIVE v3</title>
+  <meta name="description" content="An interactive dark crimson & obsidian Jujutsu Kaisen archive updated through Season 3 (The Culling Game Part 1) with a 3D page flythrough engine and Reddit-style spoiler shields." />
+  <meta name="theme-color" content="#070506" />
+
+  <!-- Typography: Shippori Mincho, Space Grotesk, IBM Plex Sans, IBM Plex Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Shippori+Mincho:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Modular Styles -->
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body data-fly-mode="tilt" data-spoiler-scope="s3">
+  <!-- Opening Curtain Cleave Intro -->
+  <div id="intro-veil" class="intro-veil" aria-hidden="true">
+    <div class="intro-slash"></div>
+    <div class="intro-center">
+      <div class="intro-kanji">死滅廻遊</div>
+      <div class="mono-meta intro-sub">ARCHIVE v3 // INITIALIZING DOMAIN</div>
+    </div>
+  </div>
+
+  <!-- Full-Viewport 3D Cursed-Energy Horizon Canvas -->
+  <canvas id="ce-canvas" aria-hidden="true"></canvas>
+  <div class="grain-layer" aria-hidden="true"></div>
+  <div class="vignette-layer" aria-hidden="true"></div>
+  <div id="scroll-thread" class="scroll-thread" aria-hidden="true"></div>
+
+  <!-- Sticky Glass Header -->
+  <header id="site-header" class="site-header">
+    <div class="header-inner">
+      <a href="#top" class="brand" aria-label="JJK Culling Archive Home">
+        <span class="brand-seal">呪</span>
+        <span class="brand-text">
+          <span class="brand-main">CULLING ARCHIVE</span>
+          <span class="brand-ver">v3 · S3 PT.1</span>
+        </span>
+      </a>
+
+      <nav class="nav-wrap" aria-label="Archive Sections">
+        <div id="nav-list" class="nav-list">
+          <a href="#chronicle" class="nav-link" data-nav="chronicle">01 ERAS</a>
+          <a href="#shibuya" class="nav-link" data-nav="shibuya">02 SHIBUYA</a>
+          <a href="#culling" class="nav-link" data-nav="culling">03 COLONIES</a>
+          <a href="#causality" class="nav-link" data-nav="causality">04 CAUSALITY</a>
+          <a href="#relics" class="nav-link" data-nav="relics">05 RELICS</a>
+          <a href="#grades" class="nav-link" data-nav="grades">06 GRADES</a>
+          <a href="#registry" class="nav-link" data-nav="registry">07 REGISTRY</a>
+          <a href="#decree" class="nav-link" data-nav="decree">08 DECREE</a>
+          <span id="nav-indicator" class="nav-indicator" aria-hidden="true"></span>
+        </div>
+      </nav>
+
+      <div class="header-actions">
+        <!-- 3D Flythrough Mode Switch -->
+        <button id="fly-toggle" type="button" class="hud-pill momentum-btn" title="Cycle 3D Page Flythrough Mode (Shift+3)">
+          <span class="hud-dot"></span>
+          <span id="fly-label">3D: TILT</span>
+        </button>
+
+        <!-- Morphing Search Pill -->
+        <div class="search-slot">
+          <div id="global-search-pill" class="search-pill">
+            <button id="global-search-btn" type="button" class="search-trigger" aria-label="Search Archive" title="Search characters ( / or Ctrl+K )">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <circle cx="11" cy="11" r="7"></circle>
+                <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+              </svg>
+            </button>
+            <input id="global-search-input" type="text" class="search-input" placeholder="Search sorcerer, colony, technique..." autocomplete="off" />
+            <button id="global-search-clear" type="button" class="search-clear" aria-label="Clear search">×</button>
+          </div>
+          <div id="global-search-drop" class="search-drop" role="listbox" aria-label="Quick search results"></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Floating 3D Depth Telemetry HUD -->
+  <aside class="depth-hud" aria-hidden="true">
+    <div class="depth-hud-label">DEPTH</div>
+    <div id="depth-z" class="depth-hud-val">Z: 0000</div>
+    <div id="depth-sec" class="depth-hud-kanji">序</div>
+  </aside>
+
+  <!-- Global Spoiler Toast -->
+  <div id="toast-wrap" class="toast-wrap" aria-live="polite"></div>
+
+  <!-- 3D PERSPECTIVE WORLD WRAPPER -->
+  <div id="fly-viewport" class="fly-viewport">
+    <main id="fly-world" class="fly-world">
+
+      <!-- HERO MASTHEAD -->
+      <section id="top" class="hero fly-section" data-kanji="呪" data-depth-name="MASTHEAD">
+        <div class="container hero-main">
+          <div>
+            <div class="hero-kicker mono-meta">
+              <span class="kicker-dot"></span>
+              <span>ARCHIVE v3 // GEGE AKUTAMI × MAPPA // THROUGH CULLING GAME PT. 1</span>
+            </div>
+            <h1 class="display-serif hero-title">
+              The Colony<br />
+              <span class="title-crimson">Record</span>
+            </h1>
+            <p class="hero-sub">
+              An interactive obsidian-and-crimson dossier spanning 2006 through Season 3’s <em>Culling Game Part 1</em>. Built with a real-time <strong>3D scroll flythrough</strong> and Reddit-style spoiler shields gating Season 4 &amp; manga-only characters.
+            </p>
+
+            <!-- Inline Quick Spoiler Scope Selector -->
+            <div class="hero-spoiler-bar">
+              <span class="mono-meta" style="color:var(--ink-secondary);">SPOILER SHIELD:</span>
+              <div class="scope-switch" role="radiogroup" aria-label="Global Spoiler Shield Level">
+                <button type="button" class="scope-btn momentum-btn" data-scope="s2">PRE-S3 (EP 47)</button>
+                <button type="button" class="scope-btn is-active momentum-btn" data-scope="s3">S3 PART 1</button>
+                <button type="button" class="scope-btn momentum-btn" data-scope="s4">REVEAL ALL</button>
+              </div>
+            </div>
+
+            <div class="hero-cta">
+              <a href="#culling" class="btn-editorial btn-editorial--primary momentum-btn">Enter Colony Map →</a>
+              <a href="#registry" class="btn-editorial momentum-btn">68-Plate Registry</a>
+              <button id="reel-preview-btn" type="button" class="btn-editorial btn-editorial--ghost momentum-btn">Try 3D Reel View</button>
+            </div>
+          </div>
+
+          <div class="hero-kanji-col">
+            <div class="vertical-jp hero-kanji" aria-hidden="true">呪術廻戦</div>
+            <div class="hero-seal-stack">
+              <div class="hanko-seal">極秘</div>
+              <div class="mono-meta" style="text-align:center; color:var(--crimson-bright);">S3 PT.1</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-metrics">
+          <div class="metric-cell">
+            <div class="mono-meta">Archive Scope</div>
+            <div class="metric-val">S1–S3 + FILM 0</div>
+          </div>
+          <div class="metric-cell">
+            <div class="mono-meta">Active Colonies</div>
+            <div class="metric-val">10 BARRIERS</div>
+          </div>
+          <div class="metric-cell">
+            <div class="mono-meta">Spoiler-Gated Plates</div>
+            <div id="metric-blurred" class="metric-val metric-crimson">-- LOCKED</div>
+          </div>
+          <div class="metric-cell">
+            <div class="mono-meta">Registry Index</div>
+            <div class="metric-val">68 DOSSIERS</div>
+          </div>
+        </div>
+      </section>
+
+      <div class="cleave-divider" aria-hidden="true"><span></span></div>
+
+      <!-- SECTION 01: SIX ERAS CHRONICLE -->
+      <section id="chronicle" class="section section--paper fly-section" data-kanji="暦" data-depth-name="CHRONICLE">
+        <div class="container">
+          <div class="sec-head">
+            <div>
+              <div class="mono-meta sec-tag">SECTION 01 // CHRONOLOGICAL RECORD</div>
+              <h2 class="display-serif sec-title">Six Eras to the Colonies</h2>
+              <p class="sec-desc">In-universe record from Master Tengen’s failed 2006 Star Plasma merger through the Tokyo Colony No. 1 showdown and Rule 10 point transfers.</p>
+            </div>
+            <div class="mono-meta" style="color:var(--brass);">2006 — NOV 2018</div>
+          </div>
+
+          <div id="era-bar" class="tab-bar" role="tablist" aria-label="Chronological Eras">
+            <span id="era-glide" class="tab-glide" aria-hidden="true"></span>
+          </div>
+
+          <div id="era-stage" class="era-stage crop-plate" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <div class="cleave-divider" aria-hidden="true"><span></span></div>
+
+      <!-- SECTION 02: SHIBUYA 285-MIN SCHEMATIC -->
+      <section id="shibuya" class="section fly-section" data-kanji="渋" data-depth-name="SHIBUYA">
+        <div class="container">
+          <div class="sec-head">
+            <div>
+              <div class="mono-meta sec-tag sec-tag--brass">SECTION 02 // TACTICAL TRANSIT SCHEMATIC</div>
+              <h2 class="display-serif sec-title">Shibuya Incident: 285 Minutes</h2>
+              <p class="sec-desc">October 31, 2018. Scrub the JST rail from 19:00 to 23:45 or click any station marker to trace Gojo’s sealing and Sukuna’s 140m Malevolent Shrine.</p>
+            </div>
+            <div class="mono-meta" style="color:var(--crimson-bright);">VEIL RADIUS: 400M</div>
+          </div>
+
+          <div class="telemetry-strip">
+            <div class="tele-cell">
+              <div class="mono-meta">Gojo Status</div>
+              <div id="tele-gojo" class="tele-val" style="color:var(--slate-bright);">UNSEALED — STANDBY</div>
+            </div>
+            <div class="tele-cell">
+              <div class="mono-meta">Sukuna Fingers</div>
+              <div id="tele-fingers" class="tele-val" style="color:var(--crimson-bright);">4 / 20 CONSUMED</div>
+            </div>
+            <div class="tele-cell">
+              <div class="mono-meta">Disaster Curses</div>
+              <div id="tele-curses" class="tele-val" style="color:var(--brass);">4 / 4 ACTIVE</div>
+            </div>
+            <div class="tele-cell">
+              <div class="mono-meta">Public Secrecy</div>
+              <div id="tele-secrecy" class="tele-val">INTACT (COVERED)</div>
+            </div>
+          </div>
+
+          <div class="shibuya-layout crop-plate">
+            <div class="shibuya-map-pane">
+              <div class="pane-head mono-meta">
+                <span>FIG 2.1 — SHIBUYA / FUKUTOSHIN SECTOR</span>
+                <span>N ↑</span>
+              </div>
+              <svg id="shibuya-svg" viewBox="0 0 800 500" class="responsive-svg" role="img" aria-label="Interactive tactical schematic map of the Shibuya Incident">
+                <defs>
+                  <pattern id="map-grid" width="40" height="40" patternUnits="userSpaceOnUse">
+                    <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(240,236,228,0.045)" stroke-width="1"/>
+                  </pattern>
+                  <pattern id="shrine-hatch" width="8" height="8" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+                    <line x1="0" y1="0" x2="0" y2="8" stroke="rgba(220,38,38,0.45)" stroke-width="1.6"/>
+                  </pattern>
+                </defs>
+                <rect width="800" height="500" fill="url(#map-grid)"/>
+                <circle cx="400" cy="250" r="214" fill="rgba(22,12,14,0.28)" stroke="rgba(240,236,228,0.2)" stroke-width="1.2" stroke-dasharray="8 6"/>
+                <text x="400" y="28" text-anchor="middle" fill="#8C837B" font-family="IBM Plex Mono" font-size="10" letter-spacing="2">VEIL PERIMETER — 400M (19:00)</text>
+
+                <path d="M 100 120 L 300 215 L 400 250 L 650 375" fill="none" stroke="#B38E4D" stroke-width="1.8" stroke-opacity="0.52"/>
+                <path d="M 170 390 L 400 250 L 595 125" fill="none" stroke="#5A89A3" stroke-width="1.5" stroke-opacity="0.48" stroke-dasharray="5 5"/>
+                <path d="M 205 250 L 605 250" fill="none" stroke="rgba(240,236,228,0.16)" stroke-width="1.2"/>
+
+                <g id="shrine-hazard">
+                  <circle cx="400" cy="250" r="106" fill="url(#shrine-hatch)" stroke="#DC2626" stroke-width="2" stroke-dasharray="6 4"/>
+                  <circle cx="400" cy="250" r="106" fill="rgba(220,38,38,0.12)"/>
+                  <text x="400" y="134" text-anchor="middle" fill="#FF4D4D" font-family="IBM Plex Mono" font-size="10" font-weight="600" letter-spacing="1.6">MALEVOLENT SHRINE — 140M</text>
+                </g>
+
+                <g id="orbital-reticle" style="transform: translate3d(400px, 250px, 0);">
+                  <circle r="13" fill="none" stroke="#FF3B30" stroke-width="1.6" class="reticle-pulse"/>
+                  <circle r="19" fill="none" stroke="#F0ECE4" stroke-width="0.9" stroke-opacity="0.55" stroke-dasharray="4 4"/>
+                </g>
+
+                <g id="map-nodes"></g>
+              </svg>
+            </div>
+
+            <div class="shibuya-readout">
+              <div id="readout-body" class="readout-body">
+                <div class="readout-top">
+                  <div>
+                    <div class="mono-meta">Timestamp // JST</div>
+                    <div id="ev-time" class="display-serif ev-time">19:00</div>
+                  </div>
+                  <div style="text-align:right;">
+                    <div id="ev-ep" class="mono-meta" style="color:var(--ink-primary);">S2E08</div>
+                    <div id="ev-idx" class="mono-meta" style="margin-top:4px;">BEAT 01 / 20</div>
+                  </div>
+                </div>
+                <div style="margin-top:20px;">
+                  <div id="ev-zone" class="mono-meta" style="color:var(--crimson-bright);">VEIL PERIMETER</div>
+                  <h3 id="ev-title" class="display-serif" style="font-size:1.75rem; margin-top:8px;">The Curtain Falls</h3>
+                  <p id="ev-desc" class="ev-desc"></p>
+                </div>
+                <div class="ev-grid">
+                  <div>
+                    <div class="mono-meta">Key Actors</div>
+                    <div id="ev-actors" class="ev-meta-text"></div>
+                  </div>
+                  <div>
+                    <div class="mono-meta">Consequence</div>
+                    <div id="ev-impact" class="ev-meta-text" style="color:var(--brass);"></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="shibuya-controls">
+                <div class="shibuya-btn-row">
+                  <div style="display:flex; gap:6px;">
+                    <button id="shibuya-prev" type="button" class="btn-editorial btn-sm momentum-btn">← Prev</button>
+                    <button id="shibuya-next" type="button" class="btn-editorial btn-sm momentum-btn">Next →</button>
+                  </div>
+                  <div style="display:flex; gap:6px;">
+                    <button id="shibuya-speed" type="button" class="btn-editorial btn-sm momentum-btn">1×</button>
+                    <button id="shibuya-play" type="button" class="btn-editorial btn-editorial--primary btn-sm momentum-btn">Play</button>
+                  </div>
+                </div>
+                <div id="scrub-rail" class="scrub-rail" role="slider" tabindex="0" aria-label="Shibuya Incident Timeline Scrubber" aria-valuemin="1" aria-valuemax="20" aria-valuenow="1">
+                  <div class="scrub-track">
+                    <div id="scrub-fill" class="scrub-fill"></div>
+                    <div id="scrub-thumb" class="scrub-thumb"></div>
+                  </div>
+                </div>
+                <div class="mono-meta" style="display:flex; justify-content:space-between; margin-top:6px;">
+                  <span>19:00</span><span>21:15 SEAL</span><span>22:55 SHRINE</span><span>23:45</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="cleave-divider" aria-hidden="true"><span></span></div>
+
+      <!-- SECTION 03: CULLING GAME COLONY CONSOLE & RULES (NEW FOR SEASON 3!) -->
+      <section id="culling" class="section section--paper fly-section" data-kanji="遊" data-depth-name="COLONIES">
+        <div class="container">
+          <div class="sec-head">
+            <div>
+              <div class="mono-meta sec-tag">SECTION 03 // KOGANE BARRIER NETWORK (SEASON 3)</div>
+              <h2 class="display-serif sec-title">The Culling Game Colonies</h2>
+              <p class="sec-desc">Explore Kenjaku’s ten barrier colonies and the living Kogane rulebook. Season 4 colonies (<em>Sendai</em>, <em>Tokyo No. 2</em>, <em>Sakurajima</em>) are spoiler-gated by default—click to peek or change the Spoiler Shield.</p>
+            </div>
+            <div class="mono-meta" style="color:var(--crimson-bright);">RULES 01 — 10 INDEXED</div>
+          </div>
+
+          <div class="cg-layout crop-plate">
+            <!-- Stylized Tactical Japan Barrier Schematic -->
+            <div class="cg-map-pane">
+              <div class="pane-head mono-meta">
+                <span>FIG 3.1 — KOGANE COLONY SCHEMATIC (JAPAN)</span>
+                <span style="color:var(--crimson-bright);">● LIVE S3 &nbsp; ● S4 LOCKED</span>
+              </div>
+              <svg id="cg-svg" viewBox="0 0 640 460" class="responsive-svg" role="img" aria-label="Interactive Culling Game colony map across Japan">
+                <defs>
+                  <pattern id="cg-grid" width="32" height="32" patternUnits="userSpaceOnUse">
+                    <path d="M 32 0 L 0 0 0 32" fill="none" stroke="rgba(220,38,38,0.06)" stroke-width="1"/>
+                  </pattern>
+                  <radialGradient id="cg-glow" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="rgba(220,38,38,0.28)" />
+                    <stop offset="100%" stop-color="rgba(220,38,38,0)" />
+                  </radialGradient>
+                </defs>
+                <rect width="640" height="460" fill="url(#cg-grid)"/>
+                <circle cx="385" cy="248" r="175" fill="url(#cg-glow)"/>
+
+                <!-- Stylized Archipelagic Silhouette -->
+                <path d="M128 344 L178 322 L212 332 L182 374 L134 388 Z" fill="#171113" stroke="rgba(240,236,228,0.22)" stroke-width="1.2"/>
+                <path d="M214 294 L276 280 L282 306 L224 318 Z" fill="#171113" stroke="rgba(240,236,228,0.22)" stroke-width="1.2"/>
+                <path d="M168 278 L244 252 L318 228 L374 236 L418 214 L466 154 L492 104 L518 118 L494 188 L442 250 L402 278 L342 268 L280 278 L216 298 Z" fill="#191113" stroke="rgba(240,236,228,0.28)" stroke-width="1.4"/>
+                <path d="M474 62 L548 42 L578 78 L522 102 L482 90 Z" fill="#171113" stroke="rgba(240,236,228,0.2)" stroke-width="1.2"/>
+
+                <!-- Leyline Connections to Tokyo Hub / Tengen -->
+                <g id="cg-links"></g>
+                <g id="cg-nodes"></g>
+              </svg>
+            </div>
+
+            <!-- Colony Detail Readout (with Reddit-style blur when S4-locked) -->
+            <div id="cg-readout" class="cg-readout"></div>
+          </div>
+
+          <!-- Kogane Rules Board -->
+          <div class="cg-rules-wrap">
+            <div class="cg-rules-head">
+              <div>
+                <div class="mono-meta" style="color:var(--brass);">KOGANE // RULEBOOK RECORD</div>
+                <h3 class="display-serif" style="font-size:1.65rem; margin-top:4px;">Culling Game Rules (01 – 10)</h3>
+              </div>
+              <div class="mono-meta">RULE 10 ADDED BY HIROMI HIGURUMA</div>
+            </div>
+            <div id="cg-rules-grid" class="cg-rules-grid"></div>
+          </div>
+        </div>
+      </section>
+
+      <div class="cleave-divider" aria-hidden="true"><span></span></div>
+
+      <!-- SECTION 04: 16-NODE CAUSALITY DOMINO WEB -->
+      <section id="causality" class="section fly-section" data-kanji="因" data-depth-name="CAUSALITY">
+        <div class="container">
+          <div class="sec-head">
+            <div>
+              <div class="mono-meta sec-tag">SECTION 04 // SYSTEMIC CHAIN REACTION</div>
+              <h2 class="display-serif sec-title">The Causality Domino Web</h2>
+              <p class="sec-desc">Click any node to isolate its exact <span style="color:var(--slate-bright);">upstream causes</span> and <span style="color:var(--crimson-bright);">downstream fallout</span> from 2006 through Tokyo Colony No. 1.</p>
+            </div>
+            <button id="causal-reset" type="button" class="btn-editorial momentum-btn">Reset Graph</button>
+          </div>
+
+          <div class="causal-wrap crop-plate">
+            <svg id="causality-svg" viewBox="0 0 1240 440" class="causal-svg" role="img" aria-label="16-node directed causality flowchart"></svg>
+          </div>
+
+          <div class="causal-note">
+            <div>
+              <div id="causal-tag" class="mono-meta" style="color:var(--brass);">CLICK ANY NODE TO TRACE LINEAGE</div>
+              <p id="causal-desc" class="causal-desc">A millennium-old scheme fused with a single 2006 assassination—snowballing from Geto’s defection through Shibuya, Tengen’s truth, and the ten colonies.</p>
+            </div>
+            <div class="mono-meta" style="display:flex; gap:16px;">
+              <span style="color:var(--slate-bright);">— UPSTREAM</span>
+              <span style="color:var(--crimson-bright);">— DOWNSTREAM</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="cleave-divider" aria-hidden="true"><span></span></div>
+
+      <!-- SECTION 05: RELICS & SUKUNA'S 20-FINGER LEDGER -->
+      <section id="relics" class="section section--paper fly-section" data-kanji="呪" data-depth-name="RELICS">
+        <div class="container">
+          <div class="sec-head">
+            <div>
+              <div class="mono-meta sec-tag sec-tag--brass">SECTION 05 // SPECIAL GRADE CURSED OBJECTS</div>
+              <h2 class="display-serif sec-title">Fingers &amp; Cursed Relics</h2>
+              <p class="sec-desc">Hover or click any relic index below to inspect its bearer and recovery log as of Season 3 Part 1. Finger count remains 15 / 20 consumed.</p>
+            </div>
+            <div style="text-align:right;">
+              <div class="display-serif" style="font-size:2.4rem; color:var(--crimson-bright);">15 / 20</div>
+              <div class="mono-meta">75% VESSEL CAPACITY</div>
+            </div>
+          </div>
+
+          <div id="finger-grid" class="finger-grid crop-plate"></div>
+          <div id="finger-detail" class="finger-detail">
+            <span id="finger-detail-title" class="mono-meta" style="color:var(--ink-primary);">SELECT A RELIC TILE (F-01 — F-20)</span>
+            <span id="finger-detail-meta" style="font-size:0.86rem; color:var(--ink-secondary);">Hover or click any talisman index above to inspect its recovery arc and feeder.</span>
+          </div>
+
+          <!-- Key Special Grade Tools & Objects -->
+          <div class="tools-subhead mono-meta" style="color:var(--brass);">KEY CURSED TOOLS &amp; SEALING OBJECTS</div>
+          <div id="tools-grid" class="tools-grid"></div>
+        </div>
+      </section>
+
+      <div class="cleave-divider" aria-hidden="true"><span></span></div>
+
+      <!-- SECTION 06: GRADES & THREAT HIERARCHY -->
+      <section id="grades" class="section fly-section" data-kanji="級" data-depth-name="GRADES">
+        <div class="container">
+          <div class="sec-head">
+            <div>
+              <div class="mono-meta sec-tag sec-tag--brass">SECTION 06 // CLASSIFICATION SYSTEM</div>
+              <h2 class="display-serif sec-title">Grades &amp; Threat Hierarchy</h2>
+              <p class="sec-desc">Comparative scale translating jujutsu threat grades into conventional military weaponry equivalents—plus key Heavenly Restriction anomalies.</p>
+            </div>
+          </div>
+
+          <div id="ranks-container"></div>
+
+          <div class="anomaly-grid">
+            <div class="anomaly-card">
+              <div class="mono-meta" style="color:var(--slate-bright);">ANOMALY 01 // ZERO-CE HEAVENLY RESTRICTION</div>
+              <p>Total sacrifice of cursed energy yields overwhelming physical power and stealth invisible to barriers. Achieved by <strong>Toji Fushiguro</strong> and—after Mai’s sacrifice in <em>Perfect Preparation</em>—<strong>Maki Zenin</strong>.</p>
+            </div>
+            <div class="anomaly-card">
+              <div class="mono-meta" style="color:var(--brass);">ANOMALY 02 // SPECIAL GRADE 1</div>
+              <p>Rank conferred on elite sorcerers operating outside Jujutsu High’s curriculum, including former Zenin Clan Head <strong>Naobito Zenin</strong> and <strong>Naoya Zenin</strong>.</p>
+            </div>
+            <div class="anomaly-card">
+              <div class="mono-meta" style="color:var(--crimson-bright);">ANOMALY 03 // MODERN VS. ANCIENT PLAYERS</div>
+              <p>Kenjaku marked two player classes: reincarnated ancient sorcerers sealed in Cursed Objects, and modern civilians whose latent brains were altered with Idle Transfiguration (e.g., <strong>Hiromi Higuruma</strong>, <strong>Fumihiko Takaba</strong>).</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="cleave-divider" aria-hidden="true"><span></span></div>
+
+      <!-- SECTION 07: 68-PLATE CHARACTER REGISTRY WITH REDDIT-STYLE SPOILER BLUR -->
+      <section id="registry" class="section section--paper fly-section" data-kanji="録" data-depth-name="REGISTRY">
+        <div class="container">
+          <div class="sec-head">
+            <div>
+              <div class="mono-meta sec-tag">SECTION 07 // PERSONNEL &amp; THREAT FILES</div>
+              <h2 class="display-serif sec-title">68-Plate Character Registry</h2>
+              <p class="sec-desc">Dual-layer artwork: instant bespoke sumi-ink woodblock plates hydrated with live AniList / MAL character art. Any character beyond your chosen Spoiler Shield is blurred Reddit-style—click to unblur individually.</p>
+            </div>
+            <div id="sync-status" class="mono-meta" style="color:var(--brass);">68 PLATES · HYDRATING ART...</div>
+          </div>
+
+          <div class="registry-toolbar">
+            <div class="toolbar-top">
+              <input id="reg-search" type="search" class="search-input" placeholder="Search name, kanji, colony, technique, grade, or spoiler tier..." aria-label="Search character registry" />
+
+              <div class="scope-switch scope-switch--compact" role="radiogroup" aria-label="Registry Spoiler Scope">
+                <button type="button" class="scope-btn momentum-btn" data-scope="s2">PRE-S3</button>
+                <button type="button" class="scope-btn is-active momentum-btn" data-scope="s3">S3 SAFE</button>
+                <button type="button" class="scope-btn momentum-btn" data-scope="s4">ALL</button>
+              </div>
+
+              <div class="mode-switch" role="group" aria-label="Portrait Render Mode">
+                <span id="mode-glide" class="mode-glide" aria-hidden="true"></span>
+                <button id="mode-stills" type="button" class="mode-btn is-active momentum-btn" data-mode="stills">ARTWORK</button>
+                <button id="mode-ink" type="button" class="mode-btn momentum-btn" data-mode="ink">SUMI INK</button>
+              </div>
+
+              <button id="reg-reset" type="button" class="btn-editorial btn-sm momentum-btn">Reset</button>
+            </div>
+
+            <div class="toolbar-filters">
+              <div id="faction-bar" class="tab-bar tab-bar--tight">
+                <span id="faction-glide" class="tab-glide" aria-hidden="true"></span>
+              </div>
+              <div id="spoiler-legend" class="mono-meta spoiler-legend">
+                <span class="leg-dot leg-s2">S1–S2</span>
+                <span class="leg-dot leg-s3">S3 PT.1</span>
+                <span class="leg-dot leg-s4">S4 / MANGA (BLUR)</span>
+              </div>
+            </div>
+          </div>
+
+          <div id="registry-grid" class="registry-grid"></div>
+          <div id="registry-empty" class="registry-empty" style="display:none;">
+            <div class="mono-meta" style="margin-bottom:12px;">ZERO MATCHING PLATES FOUND</div>
+            <button id="empty-reset" type="button" class="btn-editorial momentum-btn">Reset Filters</button>
+          </div>
+        </div>
+      </section>
+
+      <div class="cleave-divider" aria-hidden="true"><span></span></div>
+
+      <!-- SECTION 08: DECREE 047 & SEASON 3 STATUS UPDATE -->
+      <section id="decree" class="section fly-section" data-kanji="令" data-depth-name="DECREE" style="border-bottom:0;">
+        <div class="container">
+          <div class="sec-head">
+            <div>
+              <div class="mono-meta sec-tag">SECTION 08 // OFFICIAL EDICT &amp; STATUS LEDGER</div>
+              <h2 class="display-serif sec-title">Decree 047: Aftermath Log</h2>
+            </div>
+            <div class="mono-meta" style="color:var(--brass);">UPDATED THROUGH S3 PT. 1</div>
+          </div>
+
+          <article class="washi-sheet crop-plate">
+            <div class="washi-head">
+              <div>
+                <div class="mono-meta" style="color:rgba(23,21,18,0.62);">Jujutsu Headquarters // Emergency Directive No. 047 + S3 Execution Log</div>
+                <h3 class="display-serif" style="color:var(--washi-ink); font-size:clamp(1.7rem, 3.2vw, 2.6rem); margin-top:8px;">通達第〇四七号・処分決定書</h3>
+              </div>
+              <div class="hanko-seal" style="font-size:15px;">極秘・封印</div>
+            </div>
+            <div id="decree-clauses"></div>
+          </article>
+
+          <div class="decree-foot-grid">
+            <div class="decree-quote-box">
+              <div class="mono-meta" style="color:var(--crimson-bright);">Entering Season 4 // Culling Game Part 2</div>
+              <p class="display-serif" style="font-size:1.75rem; margin-top:12px; font-style:italic;">“Points can now be transferred between players.”</p>
+              <div class="mono-meta" style="margin-top:14px;">RULE 10 ENACTED · TOKYO COLONY NO. 1</div>
+            </div>
+            <div class="decree-quote-box">
+              <div class="mono-meta" style="color:var(--brass);">Next Arc Preview // Spoiler-Shielded</div>
+              <p style="font-size:0.95rem; color:var(--ink-secondary); margin:12px 0 0; line-height:1.65;">Beyond Tokyo No. 1 await <strong>Sendai Colony</strong> (Yuta Okkotsu), <strong>Tokyo Colony No. 2</strong> (Kinji Hakari vs. Hajime Kashimo), and <strong>Sakurajima Colony</strong>. Keep the <strong>S3 Part 1</strong> shield enabled to browse spoiler-free until Season 4 airs.</p>
+            </div>
+          </div>
+
+          <footer class="site-footer mono-meta">
+            <span>JJK CULLING ARCHIVE v3 · GEGE AKUTAMI × STUDIO MAPPA · ANIME-FIRST SPOILER SHIELD</span>
+            <a href="#top" style="color:var(--crimson-bright); text-decoration:none;">ASCEND TO SURFACE ↑</a>
+          </footer>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- SLIDE-OVER DOSSIER DRAWER -->
+  <div id="drawer-backdrop" class="drawer-backdrop"></div>
+  <aside id="drawer-panel" class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="drawer-name">
+    <div class="drawer-head">
+      <div class="mono-meta" id="drawer-plate-id" style="color:var(--brass);">PLT-01</div>
+      <div style="display:flex; gap:6px; align-items:center;">
+        <button id="drawer-spoiler-btn" type="button" class="btn-editorial btn-sm momentum-btn" style="display:none;">Reveal Spoiler</button>
+        <button id="drawer-prev" type="button" class="btn-editorial btn-sm momentum-btn" aria-label="Previous Character">←</button>
+        <button id="drawer-next" type="button" class="btn-editorial btn-sm momentum-btn" aria-label="Next Character">→</button>
+        <button id="drawer-close" type="button" class="btn-editorial btn-sm momentum-btn">Close</button>
+      </div>
+    </div>
+    <div id="drawer-body" class="drawer-body"></div>
+  </aside>
+  <input id="local-still-input" type="file" accept="image/*" style="display:none;" />
+
+  <!-- Modular Classic Scripts (Ordered with defer: zero build step, zero CORS on file:// or GitHub Pages!) -->
+  <script defer src="js/data/eras.js"></script>
+  <script defer src="js/data/shibuya.js"></script>
+  <script defer src="js/data/cullingGame.js"></script>
+  <script defer src="js/data/causality.js"></script>
+  <script defer src="js/data/relics.js"></script>
+  <script defer src="js/data/characters.js"></script>
+  <script defer src="js/modules/portraits.js"></script>
+  <script defer src="js/modules/flythrough.js"></script>
+  <script defer src="js/modules/sections.js"></script>
+  <script defer src="js/modules/registry.js"></script>
+  <script defer src="js/app.js"></script>
+</body>
+</html>

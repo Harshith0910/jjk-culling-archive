@@ -151,7 +151,7 @@
         </article>`;
       }).join('');
 
-      // Attach card interactions: Reddit unblur vs open drawer + 3D tilt-sheen hover
+      // Attach card interactions: Reddit unblur vs open drawer + hover sheen
       grid.querySelectorAll('.plate-card').forEach(card => {
         const fi = Number(card.dataset.fi);
         const cid = Number(card.dataset.cid);
@@ -178,19 +178,13 @@
           }
         });
 
-        // Cursor-tracked 3D foil tilt & crimson specular sheen
+        // Cursor-tracked crimson specular sheen (flat, no 3D tilt)
         card.addEventListener('pointermove', e => {
           const r = card.getBoundingClientRect();
           const px = (e.clientX - r.left) / r.width;
           const py = (e.clientY - r.top) / r.height;
-          const rx = (0.5 - py) * 9;
-          const ry = (px - 0.5) * 9;
-          card.style.transform = `perspective(800px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-4px)`;
           card.style.setProperty('--gx', `${(px * 100).toFixed(1)}%`);
           card.style.setProperty('--gy', `${(py * 100).toFixed(1)}%`);
-        });
-        card.addEventListener('pointerleave', () => {
-          card.style.transform = '';
         });
       });
     }

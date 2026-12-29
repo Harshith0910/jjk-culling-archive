@@ -1,5 +1,5 @@
 /* =====================================================================
-   3D PAGE FLYTHROUGH, CURSED-ENERGY SLASHES, SPOILER BLUR & MOMENTUM
+  CURSED-ENERGY SLASHES, SPOILER BLUR & MOMENTUM
    ===================================================================== */
 
 /* Opening Cleave Intro Veil */
@@ -63,56 +63,22 @@
 }
 
 /* =====================================================================
-   3D PAGE FLYTHROUGH PERSPECTIVE SYSTEM (Inspired by HTML-in-Canvas Reel)
+   FLAT ARCHIVE LAYOUT (3D Page Flythrough Removed)
    ===================================================================== */
 .fly-viewport {
   position: relative;
   z-index: 5;
   width: 100%;
-  perspective: 1450px;
-  perspective-origin: 50% 42%;
   overflow-x: clip;
 }
 
 .fly-world {
   position: relative;
   width: 100%;
-  transform-style: preserve-3d;
-  transition: transform 0.65s var(--ease-expo);
 }
 
-/* Continuous Tilted Showcase Plane ("3D: REEL" mode!) */
-body[data-fly-mode="reel"] .fly-viewport {
-  perspective: 1050px;
-  perspective-origin: 50% 18%;
-}
-body[data-fly-mode="reel"] .fly-world {
-  transform: rotateX(22deg) scale(0.84) translateZ(-60px);
-  transform-origin: 50% 48vh;
-}
-body[data-fly-mode="reel"] .fly-section {
-  border-left: 1px solid rgba(255, 59, 48, 0.28);
-  border-right: 1px solid rgba(255, 59, 48, 0.28);
-  box-shadow: 0 36px 90px rgba(0, 0, 0, 0.78), 0 0 60px rgba(184, 29, 36, 0.14);
-  margin-bottom: 42px;
-}
-
-/* Individual dynamic tilting sections */
 .fly-section {
   position: relative;
-  transform-style: preserve-3d;
-  transform-origin: 50% 50%;
-  will-change: transform, opacity;
-  transition: border-color 0.4s ease, box-shadow 0.4s ease;
-}
-
-/* Flat mode cleanly neutralizes all 3D transforms */
-body[data-fly-mode="flat"] .fly-section {
-  transform: none !important;
-  opacity: 1 !important;
-}
-body[data-fly-mode="flat"] .fly-world {
-  transform: none !important;
 }
 
 /* Animated Cleave / Dismantle Section Dividers */
@@ -294,7 +260,7 @@ body[data-fly-mode="flat"] .fly-world {
   50% { opacity: 1; transform: scale(1.22); }
 }
 
-/* Card 3D Foil Specular Highlight */
+
 .plate-card .card-glare {
   position: absolute;
   inset: 0;

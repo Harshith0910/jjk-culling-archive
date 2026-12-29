@@ -89,11 +89,11 @@ body {
   padding-bottom: var(--section-pad);
   scroll-margin-top: 76px;
   position: relative;
-  background: rgba(8, 5, 6, 0.78);
-  backdrop-filter: blur(2px);
+  z-index: 1;
+  background: rgba(8, 5, 6, 0.92);
 }
 .section--paper {
-  background: rgba(16, 10, 11, 0.88);
+  background: rgba(16, 10, 11, 0.95);
 }
 
 .mono-meta {
@@ -263,46 +263,6 @@ body {
   flex-shrink: 0;
 }
 
-/* 3D Flythrough Mode Toggle Pill */
-.hud-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  height: 36px;
-  padding: 0 13px;
-  border-radius: 999px;
-  background: rgba(20, 10, 12, 0.78);
-  border: 1px solid var(--rule-red);
-  color: var(--ink-primary);
-  font-family: var(--font-mono);
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  cursor: pointer;
-  white-space: nowrap;
-}
-.hud-pill:hover {
-  border-color: var(--crimson-bright);
-  box-shadow: 0 0 18px rgba(204, 41, 41, 0.35);
-}
-.hud-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--crimson-bright);
-  box-shadow: 0 0 8px var(--crimson-bright);
-  animation: softPulse 2s ease-in-out infinite;
-}
-body[data-fly-mode="flat"] .hud-dot {
-  background: var(--ink-faint);
-  box-shadow: none;
-  animation: none;
-}
-body[data-fly-mode="reel"] .hud-pill {
-  background: rgba(184, 29, 36, 0.35);
-  border-color: var(--crimson-bright);
-}
-
 /* Morphing Search Pill (Staggered open/close!) */
 .search-slot {
   position: relative;
@@ -422,7 +382,7 @@ body[data-fly-mode="reel"] .hud-pill {
 .sdrop-name { font-family: var(--font-serif); font-size: 0.94rem; }
 .sdrop-meta { font-family: var(--font-mono); font-size: 9px; color: var(--ink-faint); text-transform: uppercase; letter-spacing: 0.08em; margin-top: 2px; }
 
-/* Floating 3D Depth HUD */
+/* Floating Telemetry Badge */
 .depth-hud {
   position: fixed;
   right: 18px;
@@ -637,7 +597,7 @@ body[data-fly-mode="reel"] .hud-pill {
 
 .hero-metrics {
   border-top: 1px solid var(--rule);
-  background: rgba(8, 5, 6, 0.72);
+  background: rgba(8, 5, 6, 0.86);
   backdrop-filter: blur(12px);
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -892,7 +852,7 @@ body[data-fly-mode="reel"] .hud-pill {
 .leg-s3::before { background: var(--brass); }
 .leg-s4::before { background: var(--crimson-bright); }
 
-.registry-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; min-height: 420px; perspective: 1100px; }
+.registry-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; min-height: 420px; }
 .plate-card {
   position: relative;
   background: var(--bg-plate);
@@ -903,10 +863,10 @@ body[data-fly-mode="reel"] .hud-pill {
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  transform-style: preserve-3d;
   transition: transform 0.25s ease-out, border-color 0.25s ease, box-shadow 0.25s ease;
 }
 .plate-card:hover {
+  transform: translateY(-4px);
   border-color: rgba(255, 59, 48, 0.58);
   box-shadow: 0 22px 46px rgba(0, 0, 0, 0.72), 0 0 28px rgba(184, 29, 36, 0.25);
 }
@@ -1022,5 +982,4 @@ body[data-fly-mode="reel"] .hud-pill {
   .registry-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
   .finger-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .brand-ver { display: none; }
-  .hud-pill { padding: 0 9px; font-size: 9px; }
 }

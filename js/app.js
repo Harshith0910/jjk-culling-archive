@@ -67,7 +67,7 @@
     syncScopeButtons();
 
     // 4. Boot Modules
-    const fly = Flythrough.initFlythrough(showToast);
+    Flythrough.initFlythrough();
     sectionsApi = Sections.initSections(getScope);
     registryApi = Registry.initRegistry(getScope, setScope, showToast);
 
@@ -191,10 +191,6 @@
       }
       if (e.key === 'Escape' && sPill.classList.contains('open')) {
         closeSearch();
-        return;
-      }
-      if (e.shiftKey && (e.key === '#' || e.key === '3') && !typing) {
-        fly.cycleMode();
         return;
       }
       if (!typing && !e.ctrlKey && !e.metaKey && !e.altKey && !e.shiftKey) {

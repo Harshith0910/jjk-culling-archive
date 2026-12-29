@@ -1,6 +1,6 @@
 # Jujutsu Kaisen // Culling Archive (v3)
 
-> **A dark crimson & obsidian Jujutsu Kaisen archive updated through Season 3 (The Culling Game Part 1)** — featuring a real-time **3D Page Flythrough** scroll engine, interactive **Culling Game Colony & Rule Tracker**, **Shibuya 285-minute schematic**, and **Reddit-style spoiler blurring** for Season 4 / Culling Game Part 2 and manga-only characters.
+> **A dark crimson & obsidian Jujutsu Kaisen archive updated through Season 3 (The Culling Game Part 1)** — featuring a real-time scroll engine, interactive **Culling Game Colony & Rule Tracker**, **Shibuya 285-minute schematic**, and **Reddit-style spoiler blurring** for Season 4 / Culling Game Part 2 and manga-only characters.
 
 Based on **Gege Akutami**'s *Jujutsu Kaisen* and **Studio MAPPA**'s anime adaptation. Zero build step, zero frameworks, zero CORS headaches.
 
@@ -9,10 +9,6 @@ Based on **Gege Akutami**'s *Jujutsu Kaisen* and **Studio MAPPA**'s anime adapta
 
 ## Highlights
 
-- **3D Page Flythrough Engine (`TILT` / `REEL` / `FLAT`)**:
-  - Inspired by CSS 3D perspective & HTML-in-Canvas flythrough demos, every archive section tilts smoothly back into a dark 3D corridor as you scroll (`perspective` + damped `rotateX` / `translateZ` / depth opacity) while settling razor-sharp when centered for reading.
-  - Toggle **`3D: REEL`** in the top bar for the full continuous tilted-plane showcase mode, **`3D: TILT`** (default) for interactive browsing, or **`FLAT`** for classic reading (also respects `prefers-reduced-motion`).
-  - Backed by a 60fps HTML5 `<canvas>` cursed-energy field with receding crimson grid lines, floating kanji talismans, and scroll-velocity ember streaks.
 - **3-Tier Reddit-Style Spoiler Shield**:
   - **`Pre-S3 (Ep 47)`** — Locks cleanly at Season 2 Episode 23 (original *Archive 047* ceiling).
   - **`S3 Part 1` *(Default · Anime Safe)*** — Unlocks *Itadori's Extermination*, *Perfect Preparation*, *Gachinko Fight Club*, and *Tokyo Colony No. 1*, while keeping **Season 4 (Culling Game Part 2) & Manga** characters heavily blurred.
@@ -49,7 +45,7 @@ jjk-culling-archive/
 │   └── README.md                 # Optional local artwork override guide
 ├── css/
 │   ├── tokens.css                # Obsidian-black & blood-vermilion palette
-│   ├── animations.css            # 3D flythrough, cleave slashes, spoiler blur, ripples
+│   ├── animations.css            # Cleave slashes, spoiler blur, ripples
 │   └── styles.css                # Responsive layout, maps, drawer, cards
 ├── js/
 │   ├── data/
@@ -61,7 +57,7 @@ jjk-culling-archive/
 │   │   └── characters.js         # 68 character dossiers & spoiler tiers
 │   ├── modules/
 │   │   ├── portraits.js          # Woodblock SVG composer + AniList/Jikan cache
-│   │   ├── flythrough.js         # 3D scroll perspective engine + Canvas field
+│   │   ├── flythrough.js         # Canvas field
 │   │   ├── sections.js           # Chronicle, Shibuya, CG, Causality, Relics, Grades
 │   │   └── registry.js           # Filterable grid, spoiler shields, dossier drawer
 │   └── app.js                    # Bootloader, morphing search, keyboard shortcuts
@@ -99,13 +95,10 @@ npx serve .
 | `Escape` | Close search / close dossier drawer |
 | `←` / `→` | Cycle previous / next dossier inside drawer |
 | `1` – `8` | Jump directly to sections 01 – 08 |
-| `3` (with `Shift`) | Cycle 3D Flythrough mode (`TILT` → `REEL` → `FLAT`) |
 
 ## Spoiler Accuracy & Note
 
 Season 3 (*The Culling Game Part 1*) coverage ends cleanly with the core **Extermination**, **Perfect Preparation**, **Gachinko Fight Club**, and **Tokyo Colony No. 1** events. Characters and transformations belonging to **Culling Game Part 2 (Season 4)** and beyond are explicitly tagged `S4 / MANGA` and blurred by default behind Reddit-style spoiler shields so anime-only fans can browse safely.
-
-*Note on browser APIs:* Chrome's experimental HTML-in-Canvas API (`layoutsubtree`) is not yet universally shipped across browsers. This repo achieves the same full-page 3D flythrough effect cross-browser at 60fps by pairing CSS `perspective` + `transform-style: preserve-3d` with a synchronized HTML5 `<canvas>` horizon layer—keeping all text sharp, accessible, and clickable.
 
 ## Credits
 
